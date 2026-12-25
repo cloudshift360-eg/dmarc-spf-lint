@@ -1,0 +1,8 @@
+# One record per line. Prefix with "dmarc" or "spf" to force the type;
+# without a prefix the linter reads the v= tag.
+# Lines starting with # are ignored.
+
+dmarc v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com
+dmarc v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc-reports@example.com; adkim=s; aspf=s
+spf v=spf1 include:_spf.google.com include:sendgrid.net ip4:192.0.2.0/24 -all
+spf v=spf1 include:_spf.google.com include:servers.mcsv.net include:mailgun.org include:_spf.salesforce.com include:amazonses.com include:sendgrid.net include:spf.protection.outlook.com include:_spf.atlassian.net include:zcsend.net include:_spf.qualtrics.com include:mail.zendesk.com -all
